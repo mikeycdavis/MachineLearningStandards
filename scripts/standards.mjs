@@ -817,8 +817,8 @@ const USAGE = `Usage: standards <init|scan|evaluate|explain|status> [path] [flag
                              default: a project is judged on the code it owns, and reading a
                              vendored library reports that code as the project's own work.
 
-Exit 0 ok, 1 findings or non-compliant, 2 invocation or configuration error,
-3 blocked by an invariant. Gate CI on \`evaluate\`.`;
+Exit 0 ok, 1 findings or non-compliant, 2 invocation or configuration error, or
+NOT_EVALUATED (no applicable rule was evaluated), 3 blocked by an invariant. Gate CI on \`evaluate\`.`;
 
 async function cmdScan(args) {
   const repo = await readRepo(args.target, { includeUnowned: args.includeUnowned });

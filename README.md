@@ -139,7 +139,7 @@ docs/          generated architecture documentation
 `npm test` · `npm run scan` · `npm run evaluate` · `npm run policy` · `npm run integrity` ·
 `npm run inventory` · `npm run fidelity` · `npm run diagrams`
 
-CI runs all eight, and gates on `evaluate`.
+CI runs all eight, and gates on `evaluate` for consumers. For this repository, which declares every rule not applicable, `npm run evaluate` honestly reports `NOT_EVALUATED` (exit 2), so CI runs `npm run evaluate:ci`, which asserts that result plus `COMPLIANT` for an evaluated passing fixture.
 
 ## Conventions
 

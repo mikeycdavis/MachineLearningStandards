@@ -157,7 +157,7 @@ would tell an agent to keep searching for evidence that no amount of searching c
 | Status | Meaning | Exit |
 |---|---|---|
 | `BLOCKED_BY_INVARIANT` | An invariant was violated. No verdict is produced; the standards system itself is compromised or is being bypassed, and any other answer would be built on it. | 3 |
-| `NOT_EVALUATED` | No usable policy, so nothing could be judged. | 2 |
+| `NOT_EVALUATED` | Nothing could be judged: no usable policy, or a valid policy under which no applicable rule was actually evaluated (everything skipped, not applicable or without evidence). | 2 |
 | `NON_COMPLIANT` | At least one applicable required-level rule failed, or a prohibition was observed violated. | 1 |
 | `COMPLIANT_WITH_EXCEPTIONS` | No failures, but at least one applicable rule is waived by an active exception. | 0 |
 | `COMPLIANT` | Every applicable, evaluated, required-level rule passed. | 0 |
