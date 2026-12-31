@@ -168,7 +168,7 @@ standard is not currently trustworthy as a measure. Reporting the former while t
 would publish a number derived from a tampered ruler.
 
 **Exit codes** (uniform across every script): `0` ok · `1` findings or non-compliant · `2`
-invocation or configuration error — the tool could not reach a verdict · `3` blocked by invariant.
+invocation or configuration error, or `NOT_EVALUATED` (no applicable rule was evaluated) — the tool could not reach a verdict · `3` blocked by invariant.
 The `1`/`2` split matters because a broken configuration reporting as a compliance failure sends
 someone to fix the wrong thing. `3` is separate from `1` so an agent's refusal is machine-visible
 to a caller that only sees an exit code.
