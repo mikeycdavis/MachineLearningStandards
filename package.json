@@ -10,6 +10,7 @@
     "test": "node --test",
     "scan": "node scripts/standards.mjs scan .",
     "evaluate": "node scripts/standards.mjs evaluate .",
+    "evaluate:ci": "node scripts/ci-evaluate.mjs",
     "explain": "node scripts/standards.mjs explain",
     "status": "node scripts/standards.mjs status .",
     "policy": "node scripts/policy.mjs",

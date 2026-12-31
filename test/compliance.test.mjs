@@ -168,7 +168,8 @@ test("not-applicable is skipped and leaves the applicable denominator", () => {
   const r = only(v, "leakage.example");
   assert.equal(r.disposition, "not-applicable");
   assert.equal(v.denominator.applicable, 0);
-  assert.equal(v.status, STATUS.COMPLIANT);
+  // Was COMPLIANT before #95: declaring every rule not-applicable established nothing, so it is NOT_EVALUATED.
+  assert.equal(v.status, STATUS.NOT_EVALUATED);
   assert.equal(v.score, null, "nothing scored means no score, not a perfect one");
 });
 
