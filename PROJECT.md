@@ -38,7 +38,7 @@ or install time.
 | Install | none — there is nothing to install, and that is enforced by CI having no install step |
 | Test | `npm test` |
 | Evidence | `npm run scan` |
-| Verdict | `npm run evaluate` |
+| Verdict | `npm run evaluate` (exits 2, NOT_EVALUATED, on this repository by design); CI gate: `npm run evaluate:ci` |
 | Policy | `npm run policy` |
 | Catalog integrity | `npm run integrity` |
 | Source enumeration | `npm run inventory` |

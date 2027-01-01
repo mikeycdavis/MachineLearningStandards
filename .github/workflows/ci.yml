@@ -45,7 +45,9 @@ jobs:
       - name: Scan this repository
         run: npm run scan
 
-      # The gate. Exits 1 on a required-rule failure, 2 if the policy cannot be read,
-      # and 3 if an invariant was violated.
-      - name: Evaluate this repository
-        run: npm run evaluate
+      # The gate, asserted in both directions (#95). This repository has no ML subject and declares
+      # every rule not-applicable, so its own evaluation is honestly NOT_EVALUATED (exit 2); a fixture
+      # that really evaluates passing rules must be COMPLIANT (exit 0). Exit 1 on a required-rule
+      # failure and 3 on an invariant violation still fail the build via the same script.
+      - name: Evaluate this repository and a passing fixture
+        run: npm run evaluate:ci

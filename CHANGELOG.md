@@ -14,6 +14,8 @@ Three versions travel independently: the **framework** version (`VERSION`, and a
 
 ## Unreleased — a MAJOR that is not cut
 
+**Behaviour change, #95 (increment decision is the owner's):** a run in which no applicable rule was evaluated now reports `NOT_EVALUATED` (exit 2) instead of `COMPLIANT`. A consumer whose rules are all not applicable or unexamined, and whose CI gates on `evaluate`, will start failing. The PATCH definition above covers corrections that change no conclusion; this changes one.
+
 **Nothing here is released.** `VERSION` and `package.json` stay at 1.1.0 and the baseline's
 `frameworkVersion` stays at 1.1.0, because no release has been made: no tag, no publication. The
 three rules below carry `introducedIn: "2.0.0"`, the MAJOR that adding a requirement requires under

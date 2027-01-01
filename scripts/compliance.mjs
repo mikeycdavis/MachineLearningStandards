@@ -388,9 +388,22 @@ function summarise(results, policy, evidenceRequests) {
   const failures = results.filter((r) => r.status === RESULT.failed && r.disposition !== "excepted");
   const excepted = results.filter((r) => r.disposition === "excepted");
 
+  // Applicable rules that were examined and reached a result. A skipped rule establishes nothing, and
+  // neither does a rule whose evidence was absent.
+  const established = results.filter(
+    (r) =>
+      r.disposition !== "not-applicable" &&
+      r.disposition !== "insufficient-evidence" &&
+      r.status !== RESULT.skipped,
+  );
+
   let status;
   if (blocked.length > 0) status = STATUS.BLOCKED_BY_INVARIANT;
   else if (!policy) status = STATUS.NOT_EVALUATED;
+  // No default-pass path at the verdict level either (#95): when nothing was established there is no
+  // positive verdict to reach. A failure or an exception is itself an examined rule, so neither can
+  // coexist with an empty `established`.
+  else if (established.length === 0) status = STATUS.NOT_EVALUATED;
   else if (failures.length > 0) status = STATUS.NON_COMPLIANT;
   else if (excepted.length > 0) status = STATUS.COMPLIANT_WITH_EXCEPTIONS;
   else status = STATUS.COMPLIANT;

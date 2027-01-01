@@ -61,7 +61,7 @@ The same contract across every command in the repository.
 | --- | --- |
 | `0` | Ok. |
 | `1` | Findings, or non-compliant. The tool worked and your project has problems. |
-| `2` | Invocation or configuration error. The tool could not reach a verdict — nothing was evaluated. |
+| `2` | Invocation or configuration error, or `NOT_EVALUATED`: the tool could not reach a verdict — nothing was evaluated (including a valid policy under which no applicable rule was evaluated). |
 | `3` | **Blocked by an invariant.** A standard, test, or evidence mechanism was weakened, so no verdict is produced — and no score, because a number computed with a ruler the framework has just called untrustworthy is worse than none. |
 
 The 1/2 split matters: a broken configuration reported as a compliance failure sends someone to fix

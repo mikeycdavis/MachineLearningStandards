@@ -157,7 +157,7 @@ would tell an agent to keep searching for evidence that no amount of searching c
 | Status | Meaning | Exit |
 |---|---|---|
 | `BLOCKED_BY_INVARIANT` | An invariant was violated. No verdict is produced; the standards system itself is compromised or is being bypassed, and any other answer would be built on it. | 3 |
-| `NOT_EVALUATED` | No usable policy, so nothing could be judged. | 2 |
+| `NOT_EVALUATED` | Nothing could be judged: no usable policy, or a valid policy under which no applicable rule was actually evaluated (everything skipped, not applicable or without evidence). | 2 |
 | `NON_COMPLIANT` | At least one applicable required-level rule failed, or a prohibition was observed violated. | 1 |
 | `COMPLIANT_WITH_EXCEPTIONS` | No failures, but at least one applicable rule is waived by an active exception. | 0 |
 | `COMPLIANT` | Every applicable, evaluated, required-level rule passed. | 0 |
@@ -168,7 +168,7 @@ standard is not currently trustworthy as a measure. Reporting the former while t
 would publish a number derived from a tampered ruler.
 
 **Exit codes** (uniform across every script): `0` ok · `1` findings or non-compliant · `2`
-invocation or configuration error — the tool could not reach a verdict · `3` blocked by invariant.
+invocation or configuration error, or `NOT_EVALUATED` (no applicable rule was evaluated) — the tool could not reach a verdict · `3` blocked by invariant.
 The `1`/`2` split matters because a broken configuration reporting as a compliance failure sends
 someone to fix the wrong thing. `3` is separate from `1` so an agent's refusal is machine-visible
 to a caller that only sees an exit code.
